@@ -27,17 +27,6 @@ function switchNovTab(tab, btnEl) {
 }
 
 /* ===========================
-   SEARCH TABS (RUC / Nombre)
-   =========================== */
-function switchTab(tab) {
-  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-  document.querySelectorAll(".search-panel").forEach(p => p.classList.add("hidden"));
-  document.querySelector(`[data-tab="${tab}"]`).classList.add("active");
-  document.getElementById(`panel-${tab}`).classList.remove("hidden");
-  document.getElementById("resultado").className = "resultado hidden";
-}
-
-/* ===========================
    HELPERS
    =========================== */
 function mostrarLoading() {
@@ -53,18 +42,25 @@ function mostrarError(msg) {
 }
 
 /* ===========================
-   BÚSQUEDA POR RUC
+   BÚSQUEDA UNIFICADA (RUC o nombre en un solo campo)
    =========================== */
-async function buscarRUC() {
-  const raw = document.getElementById("input-ruc").value.trim();
-  if (!raw) { mostrarError("Ingresá un número de RUC para buscar."); return; }
+async function buscarUnificado() {
+  const raw = document.getElementById("input-buscar").value.trim();
+  if (!raw) { mostrarError("Ingresá un RUC, nombre o razón social para buscar."); return; }
 
-  // Extraer solo la parte numérica (ignorar DV si lo escribieron con guión)
-  const rucNum = raw.split("-")[0].replace(/\D/g, "");
-  if (!rucNum) { mostrarError("El RUC debe contener números."); return; }
+  // ¿Parece un RUC? (quitamos un posible "-DV" al final y vemos si lo que queda es solo números)
+  const base = raw.split("-")[0].trim().replace(/\s+/g, "");
+  const pareceRuc = /^\d{3,9}$/.test(base);
 
+  if (pareceRuc) {
+    await buscarPorRuc(base);
+  } else {
+    await buscarPorNombre(raw);
+  }
+}
+
+async function buscarPorRuc(rucNum) {
   mostrarLoading();
-
   try {
     const data = await supaFetch(
       `contribuyentes?ruc=eq.${rucNum}&select=ruc,razon_social,dv,situacion&limit=1`
@@ -83,13 +79,9 @@ async function buscarRUC() {
   }
 }
 
-/* ===========================
-   BÚSQUEDA POR NOMBRE
-   =========================== */
-async function buscarNombre() {
-  const nombre = document.getElementById("input-nombre").value.trim();
+async function buscarPorNombre(nombre) {
   if (nombre.length < 3) {
-    mostrarError("Ingresá al menos 3 caracteres para buscar.");
+    mostrarError("Ingresá al menos 3 caracteres para buscar por nombre.");
     return;
   }
 
@@ -114,6 +106,7 @@ async function buscarNombre() {
     console.error(e);
   }
 }
+
 
 /* ===========================
    RENDER RESULTADO ÚNICO
@@ -246,7 +239,7 @@ function verificarRG52() {
         <div class="rg52-found-cta">
           <p>Tu empresa debe emitir comprobantes electrónicos (e-Kuatia) a partir de esa fecha.</p>
           <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.8rem">
-            <a href="https://www.hefion.com" target="_blank" class="btn-primary" style="font-size:.88rem;padding:10px 18px">
+            <a href="https://wa.me/595974461453?text=Hola%2C%20mi%20RUC%20${raw}%20est%C3%A1%20obligado%20a%20e-Kuatia%20y%20quiero%20informaci%C3%B3n%20sobre%20HEFION." target="_blank" class="btn-primary" style="font-size:.88rem;padding:10px 18px">
               Adoptar e-Kuatia con HEFION →
             </a>
             <a href="https://wa.me/595974461453?text=Hola%2C%20mi%20RUC%20${raw}%20est%C3%A1%20en%20el%20Grupo%20${entry.g}%20de%20la%20RG%2052%2F2026%20y%20necesito%20asesoramiento."
@@ -280,13 +273,38 @@ function verificarRG52() {
 /* ===========================
    PRE-FILL DESDE URL ?ruc=
    =========================== */
+/* ===========================
+   CONTADOR EN VIVO DE CONTRIBUYENTES
+   =========================== */
+async function cargarContadorContribuyentes() {
+  try {
+    const r = await fetch(`${SUPA_URL}/rest/v1/contribuyentes?select=ruc`, {
+      method: "HEAD",
+      headers: {
+        "apikey": SUPA_KEY,
+        "Authorization": `Bearer ${SUPA_KEY}`,
+        "Prefer": "count=exact"
+      }
+    });
+    const range = r.headers.get("content-range"); // formato: "0-0/1985481"
+    const total = range ? range.split("/")[1] : null;
+    const el = document.getElementById("stat-contador-num");
+    if (el && total && !isNaN(Number(total))) {
+      el.textContent = Number(total).toLocaleString("es-PY");
+    }
+  } catch (e) {
+    console.warn("No se pudo actualizar el contador en vivo:", e);
+  }
+}
+
 window.addEventListener("DOMContentLoaded", () => {
   const params = new URLSearchParams(window.location.search);
   const rucParam = params.get("ruc");
   if (rucParam) {
-    const inputRuc = document.getElementById("input-ruc");
-    if (inputRuc) { inputRuc.value = rucParam; buscarRUC(); }
+    const inputBuscar = document.getElementById("input-buscar");
+    if (inputBuscar) { inputBuscar.value = rucParam; buscarUnificado(); }
   }
+  cargarContadorContribuyentes();
 });
 
 /* ===========================

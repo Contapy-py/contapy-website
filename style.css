@@ -318,6 +318,13 @@ body {
 
 .data-source a { color: var(--green); text-decoration: none; }
 
+.stat-contador {
+  margin-top: .9rem;
+  font-size: .82rem;
+  color: var(--gray-500);
+}
+.stat-contador strong { color: var(--green-dark); }
+
 /* ===========================
    HEFION SECTION
    =========================== */
@@ -973,102 +980,143 @@ body {
 .promo-banner-close:hover { background: rgba(255,255,255,.32); }
 
 /* ===========================
-   PROMO POPUP (modal contextual)
+   PROMO BUBBLE (contextual, no intrusiva)
    =========================== */
-.promo-modal-overlay {
+.promo-bubble {
   position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: rgba(15,23,20,.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  animation: promoFadeIn .25s ease;
-}
-.promo-modal-overlay.hidden { display: none; }
-
-@keyframes promoFadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-.promo-modal {
-  position: relative;
+  right: 24px;
+  bottom: 96px;
+  z-index: 950;
+  max-width: 300px;
   background: #fff;
-  border-radius: 18px;
-  max-width: 420px;
-  width: 100%;
-  padding: 32px 28px 28px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.3);
-  text-align: center;
-  animation: promoPopIn .3s ease;
+  border-radius: 16px;
+  box-shadow: 0 12px 34px rgba(0,0,0,.2);
+  padding: 18px 32px 18px 18px;
+  animation: promoBubbleIn .4s ease;
+}
+.promo-bubble.hidden { display: none; }
+.promo-bubble.con-banner { bottom: 150px; }
+
+@keyframes promoBubbleIn {
+  from { opacity: 0; transform: translateY(16px) scale(.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@keyframes promoPopIn {
-  from { opacity: 0; transform: scale(.92) translateY(10px); }
-  to   { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-.promo-modal-close {
+.promo-bubble-close {
   position: absolute;
-  right: 14px;
-  top: 14px;
+  right: 10px;
+  top: 10px;
   background: var(--gray-100);
   border: none;
-  width: 30px;
-  height: 30px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   cursor: pointer;
-  font-size: .85rem;
+  font-size: .72rem;
   color: var(--gray-500);
   transition: background .15s;
 }
-.promo-modal-close:hover { background: var(--gray-200); }
+.promo-bubble-close:hover { background: var(--gray-200); }
 
-.promo-modal-icon {
-  font-size: 2.4rem;
-  margin-bottom: 6px;
-}
+.promo-bubble-icon { font-size: 1.6rem; margin-bottom: 4px; }
 
-.promo-modal h4 {
-  font-size: 1.15rem;
+.promo-bubble h5 {
+  font-size: .95rem;
   color: var(--navy);
-  margin-bottom: 8px;
+  margin-bottom: 4px;
+  line-height: 1.3;
 }
 
-.promo-modal p {
-  font-size: .92rem;
+.promo-bubble p {
+  font-size: .82rem;
   color: var(--gray-500);
-  margin-bottom: 20px;
-  line-height: 1.5;
+  margin-bottom: 12px;
+  line-height: 1.45;
 }
 
-.promo-modal-actions {
+.promo-bubble-actions {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 7px;
 }
 
-.promo-modal-btn {
+.promo-bubble-btn {
   display: block;
-  padding: 12px 20px;
-  border-radius: 10px;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: .82rem;
   font-weight: 600;
-  font-size: .92rem;
   text-decoration: none;
-  transition: transform .15s, opacity .15s;
+  transition: transform .15s;
 }
-.promo-modal-btn:hover { transform: translateY(-1px); }
+.promo-bubble-btn:hover { transform: translateY(-1px); }
+.promo-bubble-btn.primary { background: var(--green); color: #fff; }
+.promo-bubble-btn.secondary { background: var(--gray-100); color: var(--gray-700); }
 
-.promo-modal-btn.primary {
-  background: var(--green);
-  color: #fff;
+@media (max-width: 640px) {
+  .promo-bubble {
+    right: 12px;
+    left: 12px;
+    max-width: none;
+    bottom: 90px;
+  }
+  .promo-bubble.con-banner { bottom: 138px; }
 }
-.promo-modal-btn.secondary {
-  background: var(--gray-100);
-  color: var(--gray-700);
+
+/* ===========================
+   FAQ
+   =========================== */
+.faq-section {
+  padding: 70px 0;
+  background: var(--gray-50);
 }
+
+.faq-list {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  padding: 4px 20px;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 16px 0;
+  font-weight: 600;
+  color: var(--navy);
+  font-size: .98rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  color: var(--green);
+  flex-shrink: 0;
+  transition: transform .2s;
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+
+.faq-item p {
+  color: var(--gray-500);
+  font-size: .9rem;
+  line-height: 1.6;
+  padding-bottom: 16px;
+}
+
 
 /* ===========================
    FLOAT WHATSAPP

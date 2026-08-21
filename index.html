@@ -25,11 +25,16 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.contapy.com.py">
   <meta property="og:locale" content="es_PY">
+  <meta property="og:image" content="https://www.contapy.com.py/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ContaPY - Consulta de RUC Paraguay">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Consulta RUC Paraguay Gratis | ContaPY">
   <meta name="twitter:description" content="Buscá datos de cualquier contribuyente paraguayo y verificá si está obligado a facturación electrónica.">
+  <meta name="twitter:image" content="https://www.contapy.com.py/og-image.png">
 
   <!-- Schema.org WebSite (habilita sitelinks search en Google) -->
   <script type="application/ld+json">
@@ -104,6 +109,30 @@
           "@type": "Answer",
           "text": "El incumplimiento puede generar multas y sanciones por parte de la DNIT. Se recomienda iniciar el proceso con anticipación contactando a un contador profesional o adoptando un sistema homologado como HEFION."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo consulto un RUC por nombre o razón social?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Escribí el nombre, apellido o razón social (o parte de él) en el buscador de la página — no hace falta ningún campo aparte. Si no aparecen resultados, probá con menos palabras o sin acentos."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué significa el dígito verificador (DV) del RUC?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "El DV es el número que acompaña al RUC para formar el RUC completo (Ej: 80012345-6). Se puede consultar con o sin el DV; el buscador lo ignora automáticamente si se incluye."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿De dónde salen los datos y cada cuánto se actualizan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Los datos provienen del padrón público de contribuyentes de la DNIT, con más de 1.98 millones de registros indexados, y se actualizan periódicamente. No es un canal oficial de la DNIT; para trámites se debe usar el portal oficial Marangatú."
+        }
       }
     ]
   }
@@ -145,35 +174,20 @@
         <p>Buscá por número de RUC o razón social. Información actualizada de la base de datos de la DNIT.</p>
 
         <div class="search-box">
-          <div class="search-tabs">
-            <button class="tab active" data-tab="ruc" onclick="switchTab('ruc')">Por número de RUC</button>
-            <button class="tab" data-tab="nombre" onclick="switchTab('nombre')">Por nombre / razón social</button>
-          </div>
-
-          <div class="search-panel" id="panel-ruc">
+          <div class="search-panel" id="panel-unificado">
             <div class="search-row">
-              <input type="text" id="input-ruc" placeholder="Ej: 80012345-6" maxlength="20"
-                     onkeydown="if(event.key==='Enter') buscarRUC()" />
-              <button class="btn-search" onclick="buscarRUC()">
+              <input type="text" id="input-buscar" placeholder="Buscá por RUC, nombre o razón social..." maxlength="80"
+                     onkeydown="if(event.key==='Enter') buscarUnificado()" />
+              <button class="btn-search" onclick="buscarUnificado()">
                 <span>Buscar</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
               </button>
             </div>
-            <p class="search-hint">Ingresá el número con o sin guión. Ej: 800123456 o 80012345-6</p>
-          </div>
-
-          <div class="search-panel hidden" id="panel-nombre">
-            <div class="search-row">
-              <input type="text" id="input-nombre" placeholder="Ej: COPACO, Alan Cardozo..." maxlength="80"
-                     onkeydown="if(event.key==='Enter') buscarNombre()" />
-              <button class="btn-search" onclick="buscarNombre()">
-                <span>Buscar</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-              </button>
-            </div>
-            <p class="search-hint">Ingresá parte del nombre o razón social del contribuyente.</p>
+            <p class="search-hint">Ej: 80012345-6, COPACO, o Alan Cardozo — funciona con número o nombre</p>
           </div>
         </div>
+
+        <p class="stat-contador">📊 <strong id="stat-contador-num">1.985.481</strong> contribuyentes indexados · Fuente: padrón público DNIT</p>
 
         <!-- Resultados -->
         <div id="resultado" class="resultado hidden"></div>
@@ -219,8 +233,9 @@
               <span>📈 Hacé crecer tu negocio</span>
             </div>
 
-            <a href="https://www.hefion.com" target="_blank" class="btn-hefion-main">
-              Visitá HEFION.COM →
+            <a href="https://wa.me/595974461453?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20HEFION."
+               target="_blank" class="btn-hefion-main">
+              Quiero más información →
             </a>
           </div>
 
@@ -641,7 +656,8 @@
           </div>
         </div>
         <div class="rg52-cta-buttons">
-          <a href="https://www.hefion.com" target="_blank" class="btn-primary">
+          <a href="https://wa.me/595974461453?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20facturaci%C3%B3n%20electr%C3%B3nica%20con%20HEFION."
+             target="_blank" class="btn-primary">
             Conocer HEFION →
           </a>
           <a href="https://wa.me/595974461453?text=Hola%2C%20necesito%20adoptar%20e-Kuatia%20%28facturaci%C3%B3n%20electr%C3%B3nica%29%20y%20me%20interesa%20HEFION."
@@ -651,6 +667,48 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-header center">
+        <span class="badge">Preguntas frecuentes</span>
+        <h2>Todo sobre la consulta de RUC en Paraguay</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>¿Cómo sé si mi RUC está obligado a facturación electrónica?</summary>
+          <p>La DNIT publicó la Resolución General N° 52/2026 que define los grupos 19 al 24, con fechas de obligatoriedad entre junio 2026 y septiembre 2027. Podés verificar tu RUC directamente en esta página, en la sección de arriba, ingresando el número sin dígito verificador.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Qué es la RG DNIT N° 52/2026?</summary>
+          <p>Es la Resolución General de la Dirección Nacional de Ingresos Tributarios (DNIT) que incorpora a 3.000 nuevos contribuyentes a la obligatoriedad de emitir comprobantes electrónicos (e-Kuatia) en 6 grupos escalonados entre 2026 y 2027.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Qué pasa si no me adhiero a e-Kuatia en la fecha indicada?</summary>
+          <p>El incumplimiento puede generar multas y sanciones por parte de la DNIT. Se recomienda iniciar el proceso con anticipación contactando a un contador profesional o adoptando un sistema homologado como HEFION.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Cómo consulto un RUC por nombre o razón social?</summary>
+          <p>Escribí el nombre, apellido o razón social (o parte de él) en el mismo buscador de arriba — no hace falta ningún campo aparte. Si no aparecen resultados, probá con menos palabras o sin acentos.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Qué significa el dígito verificador (DV) del RUC?</summary>
+          <p>El DV es el número que acompaña al RUC para formar el RUC completo (Ej: 80012345-6). Podés consultar con o sin el DV; nuestro buscador lo ignora automáticamente si lo incluís.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿De dónde salen los datos y cada cuánto se actualizan?</summary>
+          <p>Los datos provienen del padrón público de contribuyentes de la DNIT (más de 1.98 millones de registros indexados) y se actualizan periódicamente. Este sitio no es un canal oficial de la DNIT; para trámites, usá el portal oficial Marangatú.</p>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -794,7 +852,7 @@
         <a href="#ruc">Consulta RUC</a>
         <a href="#novedades">Novedades DNIT</a>
         <a href="#servicios">Servicios</a>
-        <a href="https://www.hefion.com" target="_blank">HEFION</a>
+        <a href="#hefion">HEFION</a>
       </div>
       <div class="footer-copy">
         © 2026 ContaPY Estudio Contable · Todos los derechos reservados
@@ -808,12 +866,10 @@
     <div id="promo-banner-track" class="promo-banner-track"></div>
   </div>
 
-  <!-- PROMO POPUP (contextual, post-búsqueda) -->
-  <div id="promo-modal" class="promo-modal-overlay hidden" onclick="if(event.target===this) cerrarPopup()">
-    <div class="promo-modal">
-      <button class="promo-modal-close" onclick="cerrarPopup()" aria-label="Cerrar">✕</button>
-      <div id="promo-modal-content"></div>
-    </div>
+  <!-- PROMO BUBBLE (contextual, no intrusiva) -->
+  <div id="promo-bubble" class="promo-bubble hidden">
+    <button class="promo-bubble-close" onclick="cerrarPopup()" aria-label="Cerrar">✕</button>
+    <div id="promo-bubble-content"></div>
   </div>
 
   <!-- WHATSAPP FLOAT -->
