@@ -26,10 +26,10 @@ body {
    TOKENS
    =========================== */
 :root {
-  --green:      #1a7a4a;
-  --green-dark: #145c37;
-  --green-light:#e8f5ee;
-  --green-mid:  #2ca060;
+  --green:      #1e4f8f;  /* antes verde #1a7a4a -> azul corporativo */
+  --green-dark: #123a68;  /* antes #145c37 */
+  --green-light:#e8f0fb;  /* antes #e8f5ee */
+  --green-mid:  #2f6fb8;  /* antes #2ca060 */
   --navy:       #1a1a2e;
   --gray-50:    #f9fafb;
   --gray-100:   #f3f4f6;
@@ -58,7 +58,7 @@ body {
   margin-bottom: .6rem;
 }
 
-.eyebrow.light { color: #6ee7a0; }
+.eyebrow.light { color: #7ab8f0; }
 
 .highlight { color: var(--green); }
 
@@ -114,7 +114,7 @@ body {
    =========================== */
 .hero {
   padding: 130px 0 80px;
-  background: linear-gradient(175deg, #f0faf4 0%, #ffffff 55%);
+  background: linear-gradient(175deg, #eef4fc 0%, #ffffff 55%);
 }
 
 .hero-inner {
@@ -255,8 +255,8 @@ body {
 }
 
 .resultado.success {
-  border-color: #86efac;
-  background: #f0faf4;
+  border-color: #93c5fd;
+  background: #eef4fc;
 }
 
 .result-table { width: 100%; border-collapse: collapse; }
@@ -389,7 +389,7 @@ body {
   color: white;
 }
 
-.hefion-hl { color: #2ca060; }
+.hefion-hl { color: #2f6fb8; }
 
 .hefion-desc {
   font-size: .95rem;
@@ -408,9 +408,9 @@ body {
 }
 
 .hefion-pills span {
-  background: rgba(44,160,96,.18);
-  border: 1px solid rgba(44,160,96,.35);
-  color: #6ee7a0;
+  background: rgba(47,111,184,.18);
+  border: 1px solid rgba(47,111,184,.35);
+  color: #7ab8f0;
   font-size: .82rem;
   font-weight: 600;
   padding: 6px 14px;
@@ -419,7 +419,7 @@ body {
 
 .btn-hefion-main {
   display: inline-block;
-  background: #2ca060;
+  background: #2f6fb8;
   color: white;
   text-decoration: none;
   padding: 16px 32px;
@@ -428,13 +428,13 @@ body {
   font-size: 1rem;
   letter-spacing: .03em;
   transition: background .2s, transform .2s, box-shadow .2s;
-  box-shadow: 0 6px 24px rgba(44,160,96,.4);
+  box-shadow: 0 6px 24px rgba(47,111,184,.4);
 }
 
 .btn-hefion-main:hover {
-  background: #239054;
+  background: #1f5490;
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(44,160,96,.5);
+  box-shadow: 0 10px 30px rgba(47,111,184,.5);
 }
 
 /* Modules */
@@ -478,9 +478,9 @@ body {
 .hefion-mod span  { display: block; font-size: 1.3rem; margin-bottom: .3rem; }
 
 .hefion-mod-dnit {
-  background: rgba(44,160,96,.2);
-  border-color: rgba(44,160,96,.4);
-  color: #6ee7a0;
+  background: rgba(47,111,184,.2);
+  border-color: rgba(47,111,184,.4);
+  color: #7ab8f0;
   font-weight: 700;
 }
 
@@ -608,7 +608,7 @@ body {
   margin-bottom: .7rem;
 }
 
-.novedad-card.cta-card .card-tag { color: #6ee7a0; }
+.novedad-card.cta-card .card-tag { color: #7ab8f0; }
 
 .novedad-card h3 {
   font-size: 1.1rem;
@@ -633,7 +633,7 @@ body {
 }
 
 .card-link:hover { opacity: .75; }
-.card-link.green { color: #6ee7a0; }
+.card-link.green { color: #7ab8f0; }
 
 /* ===========================
    SERVICIOS
@@ -889,7 +889,7 @@ body {
   font-size: .88rem;
   transition: color .2s;
 }
-.footer-links a:hover { color: #6ee7a0; }
+.footer-links a:hover { color: #7ab8f0; }
 
 .footer-copy { font-size: .82rem; }
 
@@ -943,7 +943,7 @@ body {
   font-size: .92rem;
   font-weight: 500;
 }
-.promo-banner-item p strong { color: #d8ffe8; }
+.promo-banner-item p strong { color: #d8ecff; }
 
 .promo-banner-cta {
   background: #fff;
@@ -1344,7 +1344,7 @@ body.con-promo-banner { padding-bottom: 58px; }
 
 .rg52-not-found {
   background: var(--green-light);
-  border: 1px solid #86efac;
+  border: 1px solid #93c5fd;
   border-radius: var(--radius);
   padding: 1.2rem 1.4rem;
   display: flex;
