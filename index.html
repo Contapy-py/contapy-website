@@ -1,885 +1,480 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Q77KJ6FG9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-6Q77KJ6FG9');
-</script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Consulta RUC Paraguay | Buscar Contribuyente por RUC o Nombre - ContaPY</title>
-  <meta name="description" content="Consulta de RUC o razón social. Base de datos DNIT actualizada. Verificá si tu RUC está obligado a facturación electrónica (e-Kuatia) según la RG DNIT N° 52/2026.">
-  <meta name="keywords" content="consulta de RUC paraguay, facturacion electronica, buscar RUC paraguay, RUC contribuyente paraguay, DNIT paraguay, facturación electrónica paraguay, e-Kuatia obligatorio, RG 52 2026, grupos facturación electrónica, contador paraguay, IVA IRE paraguay">
-  <meta name="author" content="Lic. Alan Cardozo - ContaPY Estudio Contable">
-  <meta name="robots" content="index, follow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ContaPY | Servicios contables 100% remotos en Paraguay</title>
+  <meta name="description" content="Presentación de impuestos, apertura de EAS e inscripción al RUC a distancia, con revisión previa y constancia. Estudio contable en Paraguay.">
   <link rel="canonical" href="https://www.contapy.com.py/">
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Consulta RUC Paraguay Gratis | ContaPY">
-  <meta property="og:description" content="Buscá datos de contribuyentes por RUC o nombre. Verificá si tu empresa está obligada a e-Kuatia según la RG DNIT N° 52/2026. Servicios contables en Paraguay.">
+  <!-- Open Graph & Twitter -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.contapy.com.py">
   <meta property="og:locale" content="es_PY">
+  <meta property="og:url" content="https://www.contapy.com.py/">
+  <meta property="og:title" content="ContaPY: tu contabilidad en Paraguay, 100% a distancia">
+  <meta property="og:description" content="Presentación de impuestos, apertura de EAS e inscripción al RUC a distancia, con revisión previa y constancia.">
   <meta property="og:image" content="https://www.contapy.com.py/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ContaPY - Consulta de RUC Paraguay">
-
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Consulta RUC Paraguay Gratis | ContaPY">
-  <meta name="twitter:description" content="Buscá datos de cualquier contribuyente paraguayo y verificá si está obligado a facturación electrónica.">
+  <meta name="twitter:title" content="ContaPY: tu contabilidad en Paraguay, 100% a distancia">
+  <meta name="twitter:description" content="Presentación de impuestos, apertura de EAS e inscripción al RUC a distancia, con revisión previa y constancia.">
   <meta name="twitter:image" content="https://www.contapy.com.py/og-image.png">
 
-  <!-- Schema.org WebSite (habilita sitelinks search en Google) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "ContaPY - Consulta RUC Paraguay",
-    "url": "https://www.contapy.com.py",
-    "description": "Consulta gratuita de datos de contribuyentes de Paraguay por número de RUC o razón social. Base de datos DNIT.",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://www.contapy.com.py/?ruc={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6Q77KJ6FG9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-6Q77KJ6FG9');
+  </script>
+
+  <style>
+    :root {
+      --azul: #123a68;
+      --azul-oscuro: #0c2747;
+      --medio: #245b99;
+      --claro: #edf3fc;
+      --texto: #161b26;
+      --muted: #475569;
+      --linea: #cbd5e1;
+      --foco: #d97706;
+      --radio: 8px;
     }
-  }
-  </script>
 
-  <!-- Schema.org LocalBusiness -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "AccountingService",
-    "name": "ContaPY Estudio Contable",
-    "description": "Servicios de contabilidad, impuestos, IPS y facturación electrónica en Paraguay",
-    "url": "https://www.contapy.com.py",
-    "telephone": "+595974461453",
-    "email": "info@contapy.com.py",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Asunción",
-      "addressCountry": "PY"
-    },
-    "founder": {
-      "@type": "Person",
-      "name": "Alan Cardozo",
-      "jobTitle": "Licenciado en Ciencias Contables"
-    },
-    "areaServed": "Paraguay",
-    "sameAs": ["https://www.hefion.com"]
-  }
-  </script>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  <!-- Schema.org FAQPage para RG 52/2026 -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "¿Cómo sé si mi RUC está obligado a facturación electrónica?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "La DNIT publicó la Resolución General N° 52/2026 que define los grupos 19 al 24, con fechas de obligatoriedad entre junio 2026 y septiembre 2027. Podés verificar tu RUC directamente en esta página ingresando el número sin dígito verificador."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Qué es la RG DNIT N° 52/2026?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Es la Resolución General de la Dirección Nacional de Ingresos Tributarios (DNIT) que incorpora a 3.000 nuevos contribuyentes a la obligatoriedad de emitir comprobantes electrónicos (e-Kuatia) en 6 grupos escalonados entre 2026 y 2027."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Qué pasa si no me adhiero a e-Kuatia en la fecha indicada?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "El incumplimiento puede generar multas y sanciones por parte de la DNIT. Se recomienda iniciar el proceso con anticipación contactando a un contador profesional o adoptando un sistema homologado como HEFION."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Cómo consulto un RUC por nombre o razón social?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Escribí el nombre, apellido o razón social (o parte de él) en el buscador de la página — no hace falta ningún campo aparte. Si no aparecen resultados, probá con menos palabras o sin acentos."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Qué significa el dígito verificador (DV) del RUC?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "El DV es el número que acompaña al RUC para formar el RUC completo (Ej: 80012345-6). Se puede consultar con o sin el DV; el buscador lo ignora automáticamente si se incluye."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿De dónde salen los datos y cada cuánto se actualizan?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Los datos provienen del padrón público de contribuyentes de la DNIT, con más de 1.98 millones de registros indexados, y se actualizan periódicamente. No es un canal oficial de la DNIT; para trámites se debe usar el portal oficial Marangatú."
-        }
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--texto);
+      background: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .c {
+      width: min(92%, 940px);
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--azul-oscuro);
+      color: #ffffff;
+      padding: 10px 16px;
+      font-weight: 600;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+      border-radius: var(--radio);
+      outline: 3px solid var(--foco);
+    }
+
+    :is(a, button, summary, .btn):focus-visible {
+      outline: 3px solid var(--foco);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Header / Hero */
+    .hero {
+      background: linear-gradient(180deg, var(--claro) 0%, #f8fbff 100%);
+      border-bottom: 1px solid var(--linea);
+      padding: 40px 0 44px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--medio);
+      margin-bottom: 10px;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.2;
+      color: var(--azul);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.05rem);
+      letter-spacing: -0.025em;
+      max-width: 18ch;
+    }
+
+    .hero-lead {
+      margin: 16px 0 24px;
+      max-width: 58ch;
+      color: var(--texto);
+      font-size: 1.08rem;
+    }
+
+    .acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--azul);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: var(--radio);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      border: 2px solid var(--azul);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--azul-oscuro);
+      border-color: var(--azul-oscuro);
+    }
+
+    .btn.alt {
+      background: #ffffff;
+      color: var(--azul);
+    }
+
+    .btn.alt:hover {
+      background: var(--claro);
+    }
+
+    .estados {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      counter-reset: paso;
+      list-style: none;
+      margin-top: 32px;
+      gap: 10px;
+    }
+
+    .estados li {
+      counter-increment: paso;
+      background: #ffffff;
+      border: 1px solid var(--linea);
+      border-top: 5px solid var(--medio);
+      border-radius: var(--radio);
+      padding: 12px 14px;
+      font-weight: 600;
+      color: var(--azul);
+      font-size: 0.95rem;
+    }
+
+    .estados li::before {
+      content: "0" counter(paso) " · ";
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Secciones */
+    main section {
+      padding: 52px 0;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    main section:last-of-type {
+      border-bottom: 0;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 3vw, 1.85rem);
+      margin-bottom: 22px;
+      letter-spacing: -0.015em;
+    }
+
+    /* Servicios */
+    .serv {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(230px, 280px);
+      gap: 16px 28px;
+      padding: 24px 0;
+      border-top: 1px solid var(--linea);
+      align-items: start;
+    }
+
+    .serv:last-child {
+      border-bottom: 1px solid var(--linea);
+    }
+
+    .serv h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .serv-meta {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radio);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .precio {
+      font-weight: 700;
+      color: var(--azul);
+      font-size: 1.02rem;
+    }
+
+    small, .nota-aparte {
+      display: block;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    .serv-meta small {
+      margin-top: 0;
+    }
+
+    .serv-meta .btn {
+      margin-top: 6px;
+      width: 100%;
+    }
+
+    /* Pasos y aviso */
+    .pasos {
+      padding-left: 22px;
+      max-width: 68ch;
+    }
+
+    .pasos li {
+      margin-bottom: 12px;
+    }
+
+    .aviso {
+      background: var(--claro);
+      padding: 18px 20px;
+      border-left: 4px solid var(--azul);
+      border-radius: 0 var(--radio) var(--radio) 0;
+      margin-top: 22px;
+      max-width: 72ch;
+    }
+
+    /* FAQ */
+    details {
+      border-bottom: 1px solid var(--linea);
+      padding: 14px 0;
+      max-width: 74ch;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--azul);
+      list-style-position: outside;
+      margin-left: 18px;
+    }
+
+    details p {
+      margin-top: 10px;
+      color: var(--texto);
+    }
+
+    /* Privacidad */
+    #privacidad p {
+      max-width: 72ch;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--azul);
+      color: #ffffff;
+      padding: 28px 0;
+      font-size: 0.95rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer a {
+      color: #ffffff;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 760px) {
+      .estados {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-    ]
-  }
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+      .serv {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .estados {
+        grid-template-columns: 1fr;
+      }
+      .acciones .btn {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
-  <!-- HEADER -->
-  <header class="header" id="top">
-    <div class="container nav">
-      <div class="logo">
-        <span class="logo-conta">Conta</span><span class="logo-py">PY</span>
-      </div>
-      <nav class="menu">
-        <a href="#ruc">Consulta RUC</a>
-        <a href="facturacion-electronica-rg-52-2026.html">RG 52/2026</a>
-        <a href="#novedades">Novedades DNIT</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#contacto">Contacto</a>
+  <header class="hero">
+    <div class="c">
+      <p class="eyebrow">ContaPY, estudio contable</p>
+      <h1>Tu contabilidad en Paraguay, sin ir a ninguna oficina</h1>
+      <p class="hero-lead">Nos enviás tus comprobantes, revisás la previa y recibís la constancia en tu carpeta privada.</p>
+
+      <nav class="acciones" aria-label="Acciones principales">
+        <a class="btn" href="#servicios">Ver servicios y precios</a>
+        <a class="btn alt" id="form" hidden>Completar formulario de inicio</a>
       </nav>
-      <a href="https://wa.me/595974461453?text=Hola%2C%20vi%20la%20pagina%20de%20ContaPY%20y%20quisiera%20mas%20informacion."
-         target="_blank" class="btn-nav">
-        💬 WhatsApp
-      </a>
+
+      <ol class="estados" aria-label="Estados de tu trámite mensual">
+        <li>Recibido</li>
+        <li>En revisión</li>
+        <li>Previa enviada</li>
+        <li>Presentado</li>
+      </ol>
     </div>
   </header>
 
-  <!-- HERO / BÚSQUEDA RUC -->
-  <section class="hero" id="ruc">
-    <div class="container">
-      <div class="hero-inner">
-        <span class="badge">Base de datos DNIT · Consulta libre y gratuita</span>
-        <h1>Consultá datos de <span class="highlight">contribuyentes</span> en Paraguay</h1>
-        <p>Buscá por número de RUC o razón social. Información actualizada de la base de datos de la DNIT.</p>
+  <main id="contenido">
+    <section class="c" id="servicios" aria-labelledby="tit-servicios">
+      <h2 id="tit-servicios">Servicios remotos</h2>
 
-        <div class="search-box">
-          <div class="search-panel" id="panel-unificado">
-            <div class="search-row">
-              <input type="text" id="input-buscar" placeholder="Buscá por RUC, nombre o razón social..." maxlength="80"
-                     onkeydown="if(event.key==='Enter') buscarUnificado()" />
-              <button class="btn-search" onclick="buscarUnificado()">
-                <span>Buscar</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-              </button>
-            </div>
-            <p class="search-hint">Ej: 80012345-6, COPACO, o Alan Cardozo — funciona con número o nombre</p>
-          </div>
-        </div>
-
-        <p class="stat-contador">📊 <strong id="stat-contador-num">1.985.481</strong> contribuyentes indexados · Fuente: padrón público DNIT</p>
-
-        <!-- Resultados -->
-        <div id="resultado" class="resultado hidden"></div>
-
-        <p class="data-source">
-          Fuente: Base de datos pública de la
-          <a href="https://www.dnit.gov.py" target="_blank">DNIT</a> ·
-          Los datos corresponden a la información registrada por la administración tributaria.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- BANNER HEFION -->
-  <section class="hefion-section" id="hefion">
-    <div class="hefion-top">
-      <div class="container">
-
-        <div class="hefion-hero">
-          <!-- Left: texto -->
-          <div class="hefion-hero-text">
-            <div class="hefion-logo-row">
-              <!-- Logo H hex simplificado en SVG inline -->
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <polygon points="24,2 44,13 44,35 24,46 4,35 4,13" fill="#0d3d6b" stroke="#1a6eb5" stroke-width="1.5"/>
-                <text x="24" y="32" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="22" fill="white">H</text>
-              </svg>
-              <span class="hefion-brand-name">HEFION</span>
-              <span class="hefion-py-badge">🇵🇾 100% Paraguaya</span>
-            </div>
-
-            <p class="hefion-tagline-sub">Sistema de Gestión Administrativa &amp; Financiera</p>
-            <h2 class="hefion-headline">Todo tu negocio,<br><span class="hefion-hl">bajo control.</span></h2>
-            <p class="hefion-desc">
-              Administrar un negocio no es fácil. Por eso creamos HEFION: una plataforma que reúne en un solo lugar
-              todo lo que necesitás — ventas, compras, caja, bancos, facturación electrónica, clientes, proveedores
-              y reportes financieros. <strong>Porque tu tiempo vale más que revisar planillas.</strong>
-            </p>
-
-            <div class="hefion-pills">
-              <span>🚀 Automatiza procesos</span>
-              <span>📊 Controlá tus finanzas</span>
-              <span>📈 Hacé crecer tu negocio</span>
-            </div>
-
-            <a href="https://wa.me/595974461453?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20HEFION."
-               target="_blank" class="btn-hefion-main">
-              Quiero más información →
-            </a>
-          </div>
-
-          <!-- Right: módulos grid -->
-          <div class="hefion-modules">
-            <p class="hefion-modules-title">TODO LO QUE NECESITÁS EN UN SOLO SISTEMA</p>
-            <div class="hefion-mod-grid">
-              <div class="hefion-mod"><span>🏦</span>Caja y Bancos</div>
-              <div class="hefion-mod"><span>🛒</span>Ventas y Pedidos</div>
-              <div class="hefion-mod"><span>📦</span>Compras</div>
-              <div class="hefion-mod"><span>📋</span>Stock e Inventarios</div>
-              <div class="hefion-mod"><span>👥</span>Cuentas por Cobrar</div>
-              <div class="hefion-mod"><span>🤝</span>Cuentas por Pagar</div>
-              <div class="hefion-mod"><span>📚</span>Contabilidad</div>
-              <div class="hefion-mod"><span>⚖️</span>Balance Situacional</div>
-              <div class="hefion-mod"><span>📊</span>Reportes Financieros</div>
-              <div class="hefion-mod hefion-mod-dnit"><span>✅</span>Cumplí con la<br>normativa DNIT</div>
-              <div class="hefion-mod"><span>🧾</span>Facturación<br>Electrónica</div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Bottom strip: beneficios -->
-    <div class="hefion-bottom">
-      <div class="container hefion-benefits">
-        <div class="hefion-benefit">
-          <span class="hb-icon">⏱️</span>
-          <span>Ahorrá tiempo y automatizá procesos</span>
-        </div>
-        <div class="hefion-benefit">
-          <span class="hb-icon">📈</span>
-          <span>Tomá decisiones con información en tiempo real</span>
-        </div>
-        <div class="hefion-benefit">
-          <span class="hb-icon">🛡️</span>
-          <span>Más control, menos errores</span>
-        </div>
-        <div class="hefion-benefit">
-          <span class="hb-icon">☁️</span>
-          <span>Accesible desde cualquier lugar y dispositivo</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- NOVEDADES / RECURSOS -->
-  <section class="novedades" id="novedades">
-    <div class="container">
-      <div class="section-header">
+      <article class="serv">
         <div>
-          <span class="eyebrow">Recursos para contribuyentes</span>
-          <h2>Todo lo que necesitás en un solo lugar</h2>
-          <p>Novedades, herramientas y links clave de los organismos tributarios y laborales de Paraguay.</p>
+          <h3>Presentación mensual de impuestos</h3>
+          <p>Revisión de comprobantes, previa para tu aprobación, presentación, constancia y comentarios del mes.</p>
+          <span class="nota-aparte">Aparte: meses atrasados, rectificativas, sueldos e IPS, declaraciones anuales.</span>
         </div>
-      </div>
-
-      <!-- Tabs de fuentes -->
-      <div class="nov-tabs">
-        <button class="nov-tab active" onclick="switchNovTab('dnit', this)">🏛️ DNIT</button>
-        <button class="nov-tab" onclick="switchNovTab('ips', this)">🏥 IPS</button>
-        <button class="nov-tab" onclick="switchNovTab('otros', this)">🔗 Otros organismos</button>
-        <button class="nov-tab" onclick="switchNovTab('guias', this)">📖 Guías útiles</button>
-      </div>
-
-      <!-- DNIT -->
-      <div class="nov-panel active" id="nov-dnit">
-        <div class="novedades-grid">
-
-          <div class="novedad-card featured-card">
-            <div class="card-tag">📋 Normativas</div>
-            <h3>Calendario y normativas vigentes</h3>
-            <p>Accedé a las normativas, resoluciones generales y disposiciones vigentes publicadas oficialmente por la DNIT.</p>
-            <a href="https://www.dnit.gov.py/web/portal-institucional/normativas" target="_blank" class="card-link">Ver normativas oficiales →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">📋 Resoluciones generales</div>
-            <h3>Últimas resoluciones de la DNIT</h3>
-            <p>Normativa vigente y nuevas disposiciones. Incluye la RG N° 52/2026 sobre e-Kuatia y actualizaciones de IVA, IRE e IRP.</p>
-            <a href="https://www.dnit.gov.py/web/portal-institucional/resoluciones1" target="_blank" class="card-link">Ver todas →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">🧾 e-Kuatia</div>
-            <h3>Facturación electrónica</h3>
-            <p>Accedé al portal institucional de la DNIT donde encontrarás la sección de e-Kuatia, normativa técnica y sistemas habilitados.</p>
-            <a href="https://www.dnit.gov.py/web/portal-institucional/" target="_blank" class="card-link">Ver portal DNIT →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">📄 Formularios oficiales</div>
-            <h3>Formularios y declaraciones</h3>
-            <p>Formularios para IVA (120), IRE (500), IRP (106), Retenciones y todos los impuestos vigentes. Disponibles en la sección de normativas de la DNIT.</p>
-            <a href="https://www.dnit.gov.py/web/portal-institucional/normativas" target="_blank" class="card-link">Ver formularios →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">💻 Sistema en línea</div>
-            <h3>Marangatú</h3>
-            <p>El sistema tributario en línea de la DNIT para declaraciones juradas, pago de impuestos y consultas de cuenta corriente.</p>
-            <a href="https://marandu.set.gov.py" target="_blank" class="card-link">Ingresar al sistema →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">📰 Noticias</div>
-            <h3>Últimas noticias de la DNIT</h3>
-            <p>Comunicados oficiales, avisos de actualización de RUC por terminación de dígito y novedades institucionales en tiempo real.</p>
-            <a href="https://www.dnit.gov.py/web/portal-institucional/noticias" target="_blank" class="card-link">Ver noticias →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">📢 RG N° 52/2026</div>
-            <h3>Nuevos obligados a e-Kuatia</h3>
-            <p>3.000 contribuyentes incorporados en 6 grupos con fechas entre junio 2026 y septiembre 2027. <strong>¿Estás en la lista?</strong></p>
-            <a href="facturacion-electronica-rg-52-2026.html" class="card-link">Verificar mi RUC →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">📚 Regímenes tributarios</div>
-            <h3>IRE SIMPLE y RESIMPLE</h3>
-            <p>Conocé los límites, requisitos y obligaciones del IRE SIMPLE y RESIMPLE para pequeñas empresas y unipersonales.</p>
-            <a href="https://www.dnit.gov.py/web/portal-institucional/" target="_blank" class="card-link">Consultar en DNIT →</a>
-          </div>
-
-          <div class="novedad-card cta-card">
-            <div class="card-tag">✉️ ContaPY</div>
-            <h3>¿Tenés dudas con tus impuestos?</h3>
-            <p>Un contador profesional te asesora en tus obligaciones, plazos y regímenes más convenientes para tu negocio.</p>
-            <a href="https://wa.me/595974461453?text=Hola%2C%20tengo%20dudas%20con%20mis%20impuestos%20y%20necesito%20asesoramiento." target="_blank" class="card-link green">Consultar gratis →</a>
-          </div>
-
+        <div class="serv-meta">
+          <p class="precio">IVA persona física: desde Gs. 180.000 por mes</p>
+          <small>IVA + IRP-RSP o empresa: desde Gs. 350.000</small>
+          <a class="btn" href="https://wa.me/595974461453?text=Hola%2C%20quiero%20la%20presentaci%C3%B3n%20mensual%20de%20impuestos.">Pedir presupuesto</a>
         </div>
-      </div>
+      </article>
 
-      <!-- IPS -->
-      <div class="nov-panel" id="nov-ips">
-        <div class="novedades-grid">
-
-          <div class="novedad-card featured-card">
-            <div class="card-tag">📅 Vencimientos IPS</div>
-            <h3>Planilla mensual de aportes</h3>
-            <p>El aporte patronal se presenta del 1 al 10 de cada mes. El aporte obrero se descuenta del salario. Consultá las tablas de cálculo vigentes.</p>
-            <a href="https://www.ips.gov.py" target="_blank" class="card-link">Portal IPS →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">🧮 Tasas vigentes</div>
-            <h3>Porcentajes de aporte 2026</h3>
-            <p>Aporte patronal: <strong>16,5%</strong> sobre salarios. Aporte obrero: <strong>9%</strong>. Total sobre planilla: 25,5%.</p>
-            <a href="https://www.ips.gov.py/ips/pagos-y-servicios.html" target="_blank" class="card-link">Ver detalles →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">💻 Sistema en línea</div>
-            <h3>SUAM — Sistema unificado</h3>
-            <p>Registrá empleados, presentá planillas y consultá el estado de aportes de tu empresa en el sistema unificado de aportes y multas del IPS.</p>
-            <a href="https://suam.ips.gov.py" target="_blank" class="card-link">Ingresar →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">👥 Empleadores</div>
-            <h3>Inscripción patronal</h3>
-            <p>Si tenés empleados en relación de dependencia, debés registrarte como empleador ante el IPS antes del primer depósito de aporte.</p>
-            <a href="https://www.ips.gov.py/ips/empleadores.html" target="_blank" class="card-link">Cómo inscribirse →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">⚠️ Multas e infracciones</div>
-            <h3>Sanciones por mora</h3>
-            <p>La presentación tardía de planillas genera recargos del 2% mensual más intereses. La no presentación puede derivar en fiscalización.</p>
-            <a href="https://www.ips.gov.py" target="_blank" class="card-link">Ver normativa →</a>
-          </div>
-
-          <div class="novedad-card cta-card">
-            <div class="card-tag">✉️ ContaPY</div>
-            <h3>¿Manejamos tu planilla IPS?</h3>
-            <p>Liquidación de sueldos, cálculo de aportes y presentación mensual. Nunca más una multa por atraso.</p>
-            <a href="https://wa.me/595974461453?text=Hola%2C%20necesito%20que%20me%20gestionen%20la%20planilla%20del%20IPS%20mensualmente." target="_blank" class="card-link green">Consultar →</a>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- OTROS ORGANISMOS -->
-      <div class="nov-panel" id="nov-otros">
-        <div class="novedades-grid">
-
-          <div class="novedad-card featured-card">
-            <div class="card-tag">🏦 Ministerio de Hacienda</div>
-            <h3>Portal del Ministerio de Hacienda</h3>
-            <p>Presupuesto nacional, normas fiscales, decretos reglamentarios y estadísticas del sector público.</p>
-            <a href="https://www.hacienda.gov.py" target="_blank" class="card-link">Ver portal →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">⚖️ Banco Central del Paraguay</div>
-            <h3>BCP — Tipos de cambio</h3>
-            <p>Tipo de cambio oficial, tasas de referencia, estadísticas monetarias e informes del sistema financiero paraguayo.</p>
-            <a href="https://www.bcp.gov.py" target="_blank" class="card-link">Ver BCP →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">🏢 MTESS</div>
-            <h3>Ministerio de Trabajo</h3>
-            <p>Salario mínimo vigente, normativa laboral, registro de contratos y trámites para empleadores.</p>
-            <a href="https://www.trabajo.gov.py" target="_blank" class="card-link">Ver MTESS →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">📊 BVA</div>
-            <h3>Bolsa de Valores de Asunción</h3>
-            <p>Mercado de capitales, emisión de bonos y acciones. Información útil para empresas que buscan financiamiento.</p>
-            <a href="https://www.bvpasa.com.py" target="_blank" class="card-link">Ver BVA →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">📝 Trámites RUC</div>
-            <h3>Inscripción y modificación de RUC</h3>
-            <p>Consultá los trámites de inscripción, actualización y cancelación del RUC directamente en el portal institucional de la DNIT.</p>
-            <a href="https://www.dnit.gov.py/web/portal-institucional/" target="_blank" class="card-link">Trámites RUC →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">🏛️ MIC</div>
-            <h3>Ministerio de Industria y Comercio</h3>
-            <p>Registros comerciales, habilitaciones, licitaciones públicas y apoyo a PYMES y emprendedores.</p>
-            <a href="https://www.mic.gov.py" target="_blank" class="card-link">Ver MIC →</a>
-          </div>
-
-          <div class="novedad-card featured-card">
-            <div class="card-tag">⚡ SUACE / EAS</div>
-            <h3>Constituí tu empresa 100% online</h3>
-            <p>El sistema EAS (Empresa por Acciones Simplificada) del MIC permite crear tu empresa en hasta 72 horas, sin costo y sin capital mínimo, incluso como único accionista.</p>
-            <a href="https://eas.mic.gov.py" target="_blank" class="card-link">Ir al sistema EAS →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">📖 RUN</div>
-            <h3>Registro Único Nacional</h3>
-            <p>El RUN (que reemplazó al Registro Público de Comercio) gestiona la rúbrica de libros contables y societarios, antes a cargo del Poder Judicial.</p>
-            <a href="https://www.pj.gov.py" target="_blank" class="card-link">Ver más →</a>
-          </div>
-
-          <div class="novedad-card cta-card">
-            <div class="card-tag">✉️ ContaPY</div>
-            <h3>Constituí tu empresa con nosotros</h3>
-            <p>Te acompañamos en todos los trámites: EAS, RUC, rúbrica de libros, habilitación, MTESS, IPS — de principio a fin.</p>
-            <a href="https://wa.me/595974461453?text=Hola%2C%20quiero%20constituir%20una%20empresa%20y%20necesito%20asesoramiento." target="_blank" class="card-link green">Consultar →</a>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- GUÍAS ÚTILES -->
-      <div class="nov-panel" id="nov-guias">
-        <div class="novedades-grid">
-
-          <div class="novedad-card featured-card">
-            <div class="card-tag">📖 Guía básica</div>
-            <h3>¿Qué es el RUC y cómo obtenerlo?</h3>
-            <p>El RUC (Registro Único del Contribuyente) identifica a toda persona física o jurídica que realiza actividades económicas en Paraguay. Es obligatorio para facturar, contratar servicios y operar como empresa.</p>
-            <p style="margin-top:.5rem"><strong>¿Cómo obtenerlo?</strong> Se tramita presencialmente o por Marangatú con cédula de identidad y documentación de la actividad.</p>
-            <a href="https://www.dnit.gov.py/web/portal-institucional/" target="_blank" class="card-link">Tramitar mi RUC →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">💡 Guía de regímenes</div>
-            <h3>¿RESIMPLE, IRE SIMPLE o IRE?</h3>
-            <p><strong>RESIMPLE:</strong> hasta Gs. 80M de ingresos anuales. Cuota fija mensual.<br>
-            <strong>IRE SIMPLE:</strong> hasta Gs. 2.000M. Tasa del 10%.<br>
-            <strong>IRE General:</strong> más de Gs. 2.000M. Tasa del 10%.</p>
-            <a href="https://wa.me/595974461453?text=Hola%2C%20no%20sé%20en%20qué%20régimen%20estoy%20y%20necesito%20asesoramiento." target="_blank" class="card-link">¿Cuál me corresponde? →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">🧾 Guía e-Kuatia</div>
-            <h3>¿Cómo implementar facturación electrónica?</h3>
-            <p>1. Verificar si tu RUC está en los grupos obligados.<br>
-            2. Elegir un proveedor homologado (como HEFION).<br>
-            3. Inscribirse en el portal e-Kuatia de la DNIT.<br>
-            4. Capacitar al equipo y emitir tu primer comprobante.</p>
-            <a href="facturacion-electronica-rg-52-2026.html" class="card-link">¿Estoy obligado? →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">📆 Guía de vencimientos</div>
-            <h3>¿Cuándo vencen mis obligaciones?</h3>
-            <p>El IVA mensual vence según el último dígito del RUC entre los días 7 y 15 del mes siguiente. El IRE vence en julio. El IRP en junio. Las planillas IPS del 1 al 10 de cada mes.</p>
-            <a href="https://www.dnit.gov.py/web/portal-institucional/normativas" target="_blank" class="card-link">Ver calendario exacto →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">⚠️ Guía de multas</div>
-            <h3>¿Qué pasa si no presento a tiempo?</h3>
-            <p>La presentación tardía de declaraciones genera multas desde Gs. 200.000 para personas físicas y Gs. 400.000 para jurídicas, más intereses del 2% mensual sobre el impuesto omitido.</p>
-            <a href="https://wa.me/595974461453?text=Hola%2C%20tengo%20declaraciones%20atrasadas%20y%20necesito%20regularizarme." target="_blank" class="card-link">Regularizarme →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">🏗️ Guía para emprendedores</div>
-            <h3>Checklist para formalizar tu negocio</h3>
-            <p>✔ Obtener RUC en DNIT<br>
-            ✔ Inscribirse como empleador en IPS (si tenés personal)<br>
-            ✔ Habilitación municipal<br>
-            ✔ Registro en MTESS (contratos laborales)<br>
-            ✔ Sistema de facturación habilitado</p>
-            <a href="https://wa.me/595974461453?text=Hola%2C%20quiero%20formalizar%20mi%20negocio%20y%20necesito%20ayuda%20con%20los%20tr%C3%A1mites." target="_blank" class="card-link">Quiero asesorarme →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">📚 Guía de libros contables</div>
-            <h3>¿Cómo rubricar mis libros contables?</h3>
-            <p>Todo comerciante debe llevar Libro Diario e Inventario, y quienes son contribuyentes de IVA también Libro Mayor, IVA Compras e IVA Ventas. La rúbrica ya no se hace en el Poder Judicial: ahora se tramita por el <strong>RUN (Registro Único Nacional)</strong>, con Identidad Electrónica y Formulario Registral N° 11/18.</p>
-            <a href="https://wa.me/595974461453?text=Hola%2C%20necesito%20ayuda%20para%20rubricar%20mis%20libros%20contables." target="_blank" class="card-link">Te ayudamos a rubricarlos →</a>
-          </div>
-
-          <div class="novedad-card">
-            <div class="card-tag">🏢 Guía de constitución</div>
-            <h3>¿Cómo abrir una EAS en Paraguay?</h3>
-            <p>La Empresa por Acciones Simplificada (EAS) se constituye 100% online en <strong>eas.mic.gov.py</strong>, sin costo con el estatuto proforma, en hasta 72 horas y sin capital mínimo. Podés ser el único accionista. Una vez constituida, también necesita libros contables rubricados y debe inscribirse en la DNIT para obtener su RUC.</p>
-            <a href="https://wa.me/595974461453?text=Hola%2C%20quiero%20abrir%20una%20EAS%20y%20necesito%20asesoramiento%20contable." target="_blank" class="card-link">Asesorarme para abrir mi EAS →</a>
-          </div>
-
-          <div class="novedad-card cta-card">
-            <div class="card-tag">✉️ ContaPY</div>
-            <h3>¿Estás empezando tu negocio?</h3>
-            <p>Te acompañamos desde el primer trámite hasta tener todo en regla. Sin vueltas, sin tecnicismos innecesarios.</p>
-            <a href="https://wa.me/595974461453?text=Hola%2C%20estoy%20empezando%20un%20negocio%20y%20necesito%20un%20contador." target="_blank" class="card-link green">Hablar con un contador →</a>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- RG 52/2026 - VERIFICADOR e-KUATIA -->
-  <section class="rg52-section" id="rg52">
-    <div class="container">
-
-      <div class="rg52-header">
-        <div class="rg52-header-text">
-          <span class="eyebrow">Resolución General DNIT N° 52/2026</span>
-          <h2>¿Tu empresa está obligada a <span class="highlight">facturación electrónica</span>?</h2>
-          <p>
-            La DNIT publicó la RG N° 52/2026 que incorpora <strong>3.000 nuevos contribuyentes</strong>
-            a la obligatoriedad de emitir comprobantes electrónicos (e-Kuatia) en 6 grupos escalonados
-            entre junio 2026 y septiembre 2027. Verificá si tu RUC está en la lista.
-          </p>
-        </div>
-        <div class="rg52-grupos-resumen">
-          <div class="rg52-grupo-item grupo-19">
-            <span class="rg52-grupo-num">Grupo 19</span>
-            <span class="rg52-grupo-fecha">01/06/2026</span>
-            <span class="rg52-grupo-cant">500 contribuyentes</span>
-          </div>
-          <div class="rg52-grupo-item grupo-20">
-            <span class="rg52-grupo-num">Grupo 20</span>
-            <span class="rg52-grupo-fecha">01/09/2026</span>
-            <span class="rg52-grupo-cant">500 contribuyentes</span>
-          </div>
-          <div class="rg52-grupo-item grupo-21">
-            <span class="rg52-grupo-num">Grupo 21</span>
-            <span class="rg52-grupo-fecha">01/12/2026</span>
-            <span class="rg52-grupo-cant">500 contribuyentes</span>
-          </div>
-          <div class="rg52-grupo-item">
-            <span class="rg52-grupo-num">Grupo 22</span>
-            <span class="rg52-grupo-fecha">02/03/2027</span>
-            <span class="rg52-grupo-cant">500 contribuyentes</span>
-          </div>
-          <div class="rg52-grupo-item">
-            <span class="rg52-grupo-num">Grupo 23</span>
-            <span class="rg52-grupo-fecha">01/06/2027</span>
-            <span class="rg52-grupo-cant">500 contribuyentes</span>
-          </div>
-          <div class="rg52-grupo-item">
-            <span class="rg52-grupo-num">Grupo 24</span>
-            <span class="rg52-grupo-fecha">01/09/2027</span>
-            <span class="rg52-grupo-cant">500 contribuyentes</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Verificador -->
-      <div class="rg52-checker">
-        <div class="rg52-checker-inner">
-          <h3>🔍 Verificá tu RUC ahora</h3>
-          <p>Ingresá el número de RUC <strong>sin dígito verificador</strong> (sin el guión y sin el número final)</p>
-          <div class="rg52-input-row">
-            <input type="text" id="rg52-input"
-                   placeholder="Ej: 4161473  (sin -X al final)"
-                   maxlength="15"
-                   onkeydown="if(event.key==='Enter') verificarRG52()" />
-            <button class="btn-search" onclick="verificarRG52()">
-              Verificar
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            </button>
-          </div>
-          <div id="rg52-resultado" class="rg52-resultado hidden"></div>
-        </div>
-      </div>
-
-      <!-- CTA HEFION -->
-      <div class="rg52-cta-hefion">
-        <div class="rg52-cta-text">
-          <span class="rg52-cta-emoji">🧾</span>
-          <div>
-            <h3>Facturación Electrónica con HEFION - sistema homologado por la DNIT</h3>
-            <p>
-              HEFION es un ERP paraguayo con facturación electrónica integrada. Emitís comprobantes
-              electrónicos, controlás tu negocio y cumplís con la normativa vigente — todo desde
-              una sola plataforma.
-            </p>
-          </div>
-        </div>
-        <div class="rg52-cta-buttons">
-          <a href="https://wa.me/595974461453?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20facturaci%C3%B3n%20electr%C3%B3nica%20con%20HEFION."
-             target="_blank" class="btn-primary">
-            Conocer HEFION →
-          </a>
-          <a href="https://wa.me/595974461453?text=Hola%2C%20necesito%20adoptar%20e-Kuatia%20%28facturaci%C3%B3n%20electr%C3%B3nica%29%20y%20me%20interesa%20HEFION."
-             target="_blank" class="btn-wa-small">
-            💬 Consultar por WhatsApp
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- PREGUNTAS FRECUENTES -->
-  <section class="faq-section" id="faq">
-    <div class="container">
-      <div class="section-header center">
-        <span class="badge">Preguntas frecuentes</span>
-        <h2>Todo sobre la consulta de RUC en Paraguay</h2>
-      </div>
-
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>¿Cómo sé si mi RUC está obligado a facturación electrónica?</summary>
-          <p>La DNIT publicó la Resolución General N° 52/2026 que define los grupos 19 al 24, con fechas de obligatoriedad entre junio 2026 y septiembre 2027. Podés verificar tu RUC directamente en esta página, en la sección de arriba, ingresando el número sin dígito verificador.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>¿Qué es la RG DNIT N° 52/2026?</summary>
-          <p>Es la Resolución General de la Dirección Nacional de Ingresos Tributarios (DNIT) que incorpora a 3.000 nuevos contribuyentes a la obligatoriedad de emitir comprobantes electrónicos (e-Kuatia) en 6 grupos escalonados entre 2026 y 2027.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>¿Qué pasa si no me adhiero a e-Kuatia en la fecha indicada?</summary>
-          <p>El incumplimiento puede generar multas y sanciones por parte de la DNIT. Se recomienda iniciar el proceso con anticipación contactando a un contador profesional o adoptando un sistema homologado como HEFION.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>¿Cómo consulto un RUC por nombre o razón social?</summary>
-          <p>Escribí el nombre, apellido o razón social (o parte de él) en el mismo buscador de arriba — no hace falta ningún campo aparte. Si no aparecen resultados, probá con menos palabras o sin acentos.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>¿Qué significa el dígito verificador (DV) del RUC?</summary>
-          <p>El DV es el número que acompaña al RUC para formar el RUC completo (Ej: 80012345-6). Podés consultar con o sin el DV; nuestro buscador lo ignora automáticamente si lo incluís.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>¿De dónde salen los datos y cada cuánto se actualizan?</summary>
-          <p>Los datos provienen del padrón público de contribuyentes de la DNIT (más de 1.98 millones de registros indexados) y se actualizan periódicamente. Este sitio no es un canal oficial de la DNIT; para trámites, usá el portal oficial Marangatú.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICIOS -->
-  <section class="servicios" id="servicios">
-    <div class="container">
-      <div class="section-header center">
-        <span class="eyebrow">Nuestros servicios</span>
-        <h2>Contabilidad profesional para tu negocio</h2>
-        <p>Soluciones contables, tributarias y administrativas con atención personalizada.</p>
-      </div>
-
-      <div class="service-grid">
-
-        <div class="service-card">
-          <div class="service-icon">📊</div>
-          <h3>Contabilidad mensual</h3>
-          <p>Gestión ordenada de tus obligaciones contables. Registros, libros y reportes al día.</p>
-          <a href="https://wa.me/595974461453?text=Consulta%20sobre%20contabilidad%20mensual" target="_blank" class="service-cta">Consultar →</a>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">🏛️</div>
-          <h3>IVA, IRE SIMPLE y RESIMPLE</h3>
-          <p>Cumplimiento tributario completo. Presentación de obligaciones fiscales sin errores ni atrasos.</p>
-          <a href="https://wa.me/595974461453?text=Consulta%20sobre%20IVA%20e%20impuestos" target="_blank" class="service-cta">Consultar →</a>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">🧾</div>
-          <h3>Facturación electrónica</h3>
-          <p>Implementación y acompañamiento para e-Kuatia. Te guiamos paso a paso en la transición.</p>
-          <a href="https://wa.me/595974461453?text=Consulta%20sobre%20facturacion%20electronica" target="_blank" class="service-cta">Consultar →</a>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">👥</div>
-          <h3>IPS y nómina salarial</h3>
-          <p>Liquidación de salarios, cálculo de aportes y gestión de obligaciones laborales.</p>
-          <a href="https://wa.me/595974461453?text=Consulta%20sobre%20IPS%20y%20nomina" target="_blank" class="service-cta">Consultar →</a>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">🏢</div>
-          <h3>Constitución de empresas</h3>
-          <p>Acompañamiento completo para formalizar tu emprendimiento ante los organismos correspondientes.</p>
-          <a href="https://wa.me/595974461453?text=Consulta%20sobre%20constitucion%20de%20empresa" target="_blank" class="service-cta">Consultar →</a>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">📋</div>
-          <h3>Declaraciones juradas</h3>
-          <p>Presentación profesional de todas tus obligaciones tributarias con respaldo y seguridad.</p>
-          <a href="https://wa.me/595974461453?text=Consulta%20sobre%20declaraciones%20juradas" target="_blank" class="service-cta">Consultar →</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- NOSOTROS -->
-  <section class="nosotros" id="nosotros">
-    <div class="container about-grid">
-      <div class="about-text">
-        <span class="eyebrow">Sobre nosotros</span>
-        <h2>Orden, confianza y compromiso profesional</h2>
-        <p>
-          En ContaPY Estudio Contable acompañamos a empresas, emprendedores y
-          profesionales en el cumplimiento de sus obligaciones contables y tributarias
-          en Paraguay.
-        </p>
-        <p>
-          Nuestro objetivo es que tu gestión esté siempre clara, organizada y
-          alineada a las normativas vigentes — para que vos puedas enfocarte
-          en lo que importa: hacer crecer tu negocio.
-        </p>
-        <a href="https://wa.me/595974461453" target="_blank" class="btn-primary">
-          Hablar con un contador
-        </a>
-      </div>
-      <div class="about-card">
-        <div class="author-avatar">AC</div>
-        <h3>Lic. Alan Cardozo</h3>
-        <span class="author-title">Licenciado en Ciencias Contables</span>
-        <div class="author-services">
-          <span>✔ IVA e Impuestos</span>
-          <span>✔ Facturación electrónica</span>
-          <span>✔ IPS y nómina</span>
-          <span>✔ Declaraciones juradas</span>
-          <span>✔ Constitución de empresas</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACTO -->
-  <section class="contacto" id="contacto">
-    <div class="container">
-      <div class="contact-grid">
+      <article class="serv">
         <div>
-          <span class="eyebrow light">Contacto</span>
-          <h2>¿Necesitás ordenar tu contabilidad?</h2>
-          <p>Escribinos y recibí asesoramiento profesional sin compromiso.</p>
-          <div class="contact-details">
-            <div class="contact-item">
-              <span class="contact-icon">📧</span>
-              <span>info@contapy.com.py</span>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon">📱</span>
-              <span>0974 461 453</span>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon">📍</span>
-              <span>Asunción y Gran Asunción, Paraguay</span>
-            </div>
-          </div>
+          <h3>Apertura de EAS</h3>
+          <p>Preparación de datos y estatuto estándar, carga en SUACE y seguimiento hasta tener la sociedad con RUC.</p>
+          <span class="nota-aparte">Aparte: estatuto a medida, firma digital, tasas de terceros, patente municipal y contabilidad mensual.</span>
         </div>
-        <div class="contact-cta">
-          <p>La forma más rápida de contactarnos:</p>
-          <a href="https://wa.me/595974461453?text=Hola%2C%20vi%20la%20pagina%20de%20ContaPY%20y%20quisiera%20una%20asesoría."
-             target="_blank" class="btn-whatsapp">
-            💬 Hablar por WhatsApp
-          </a>
-          <p class="cta-note">Respondemos en horario comercial</p>
+        <div class="serv-meta">
+          <p class="precio">Honorarios: desde Gs. 1.200.000</p>
+          <a class="btn" href="https://wa.me/595974461453?text=Hola%2C%20quiero%20abrir%20una%20EAS.">Iniciar mi EAS</a>
         </div>
-      </div>
-    </div>
-  </section>
+      </article>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div>
-        <div class="logo" style="margin-bottom:.4rem">
-          <span class="logo-conta" style="color:white">Conta</span><span class="logo-py" style="color:#6ee7a0">PY</span>
+      <article class="serv">
+        <div>
+          <h3>Inscripción al RUC</h3>
+          <p>Definición de actividad y obligaciones, carga de la solicitud y entrega de tu constancia.</p>
+          <span class="nota-aparte">Persona física. Aparte: timbrado, facturación y presentaciones.</span>
         </div>
-        <p>Contabilidad profesional en Paraguay</p>
+        <div class="serv-meta">
+          <p class="precio">Gs. 150.000</p>
+          <a class="btn" href="https://wa.me/595974461453?text=Hola%2C%20quiero%20inscribirme%20al%20RUC.">Iniciar inscripción</a>
+        </div>
+      </article>
+
+      <article class="serv">
+        <div>
+          <h3>Regularización, consultas y facturación electrónica</h3>
+          <p>Atrasos y multas, consulta por videollamada o implementación de HEFION.</p>
+          <span class="nota-aparte">El alcance se confirma por escrito antes de empezar.</span>
+        </div>
+        <div class="serv-meta">
+          <p class="precio">Consulta de 45 min: Gs. 150.000</p>
+          <small>Lo demás, con presupuesto</small>
+          <a class="btn" href="https://wa.me/595974461453?text=Hola%2C%20necesito%20una%20consulta%20o%20regularizaci%C3%B3n.">Contar mi caso</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="c" id="como-funciona" aria-labelledby="tit-pasos">
+      <h2 id="tit-pasos">Cómo funciona en 3 pasos</h2>
+      <ol class="pasos">
+        <li><strong>Contanos qué necesitás.</strong> Respondemos en hasta 1 día hábil con alcance, precio y documentos.</li>
+        <li><strong>Aceptá y pagá por transferencia.</strong> Te pasamos los datos bancarios y abrimos tu carpeta privada.</li>
+        <li><strong>Revisá y recibí.</strong> Aprobás la previa y guardamos la constancia en tu carpeta.</li>
+      </ol>
+      <div class="aviso" role="note">
+        <strong>Tus claves no se piden por correo, formulario ni chat.</strong> Para actuar en Marangatu usamos la figura de Tercero Autorizado cuando corresponde. Si un trámite requiere tu participación, te guiamos en videollamada y vos escribís tu clave.
       </div>
-      <div class="footer-links">
-        <a href="#ruc">Consulta RUC</a>
-        <a href="facturacion-electronica-rg-52-2026.html">RG 52/2026</a>
-        <a href="#novedades">Novedades DNIT</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#hefion">HEFION</a>
-      </div>
-      <div class="footer-copy">
-        © 2026 ContaPY Estudio Contable · Todos los derechos reservados
-      </div>
+    </section>
+
+    <section class="c" id="faq" aria-labelledby="tit-faq">
+      <h2 id="tit-faq">Plazos y pagos</h2>
+      <details open>
+        <summary>¿Cuánto tarda?</summary>
+        <p>Mensual: la previa sale hasta 2 días hábiles antes de tu vencimiento si recibimos todo al menos 5 días hábiles antes. RUC: cargamos la solicitud en 2 días hábiles. EAS: cargamos en 3 días hábiles; la aprobación depende de los organismos.</p>
+      </details>
+      <details>
+        <summary>¿Cuándo pago?</summary>
+        <p>RUC y consultas: 100% al inicio. EAS y regularizaciones: 50% al inicio y 50% antes de la entrega final. Mensual: según acuerdo, antes del cierre. Los impuestos y multas no están incluidos en los honorarios. Enviá el comprobante por WhatsApp; el trabajo empieza al verificar la acreditación.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa si envío tarde?</summary>
+        <p>Hacemos lo posible, pero no garantizamos presentar en plazo y las multas quedan a cargo del cliente.</p>
+      </details>
+    </section>
+
+    <section class="c" id="privacidad" aria-labelledby="tit-privacidad">
+      <h2 id="tit-privacidad">Privacidad y aviso</h2>
+      <p>ContaPY es un estudio privado. No es un sitio oficial ni representa a la DNIT, el MIC, el IPS u otro organismo. Usamos tus datos y documentos solo para prestar el servicio, en carpetas de acceso restringido. Podés pedir su corrección o eliminación, salvo lo que debamos conservar por obligación legal. El sitio usa Google Analytics para medir visitas.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="c footer-grid">
+      <p>ContaPY, Asunción, Paraguay.</p>
+      <p>
+        <a href="https://wa.me/595974461453">WhatsApp 0974 461 453</a> ·
+        <a href="mailto:info@contapy.com.py">info@contapy.com.py</a>
+      </p>
     </div>
   </footer>
 
-  <!-- PROMO BANNER (rotativo, permanente) -->
-  <div id="promo-banner" class="promo-banner">
-    <button class="promo-banner-close" onclick="cerrarBanner()" aria-label="Cerrar">✕</button>
-    <div id="promo-banner-track" class="promo-banner-track"></div>
-  </div>
+  <script>
+    // Pegá aquí el enlace de tu formulario de Tally. Si queda vacío, el botón no se muestra.
+    const FORM_URL = "";
+    const formLink = document.getElementById("form");
+    if (FORM_URL && formLink) {
+      formLink.href = FORM_URL;
+      formLink.hidden = false;
+    }
 
-  <!-- PROMO BUBBLE (contextual, no intrusiva) -->
-  <div id="promo-bubble" class="promo-bubble hidden">
-    <button class="promo-bubble-close" onclick="cerrarPopup()" aria-label="Cerrar">✕</button>
-    <div id="promo-bubble-content"></div>
-  </div>
-
-  <!-- WHATSAPP FLOAT -->
-  <a href="https://wa.me/595974461453" target="_blank" class="float-wa" title="Consultar por WhatsApp">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  </a>
-
-  <script src="rg52_lookup.js"></script>
-  <script src="promo.js"></script>
-  <script src="script.js"></script>
+    document.querySelectorAll('a[href*="wa.me"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        if (typeof window.gtag === "function") {
+          gtag("event", "contacto_whatsapp", { boton: link.textContent.trim() });
+        }
+      });
+    });
+  </script>
 </body>
 </html>
